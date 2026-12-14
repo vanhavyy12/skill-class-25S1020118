@@ -29,6 +29,28 @@ class TestSkillClass(unittest.TestCase):
         app.dang_ky("L02", "SV03")
         self.assertEqual(app.xem_lop(), 270000)
 
+    def test_chuyen_lop_thanh_cong(self):
+        app.dang_ky("L01", "SV01")
+        self.assertTrue(app.chuyen_lop("SV01", "L01", "L02"))
+        self.assertNotIn("SV01", app.lop[0]["ds_sv"])
+        self.assertIn("SV01", app.lop[1]["ds_sv"])
 
+    def test_chuyen_lop_that_bai_giu_nguyen_du_lieu(self):
+        app.dang_ky("L01", "SV01")
+        # Lớp không tồn tại
+        self.assertFalse(app.chuyen_lop("SV01", "L01", "L99"))
+        # SV không có trong lớp cũ
+        self.assertFalse(app.chuyen_lop("SV02", "L01", "L02"))
+        # Lớp mới đã đủ sĩ số (L03 sĩ số 2)
+        app.dang_ky("L03", "SV02")
+        app.dang_ky("L03", "SV03")
+        self.assertFalse(app.chuyen_lop("SV01", "L01", "L03"))
+        # SV đã có trong lớp mới
+        app.dang_ky("L02", "SV01")
+        self.assertFalse(app.chuyen_lop("SV01", "L01", "L02"))
+        # Đảm bảo SV01 vẫn nguyên vẹn trong L01
+        self.assertIn("SV01", app.lop[0]["ds_sv"])
+
+    
 if __name__ == "__main__":
     unittest.main()
