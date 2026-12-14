@@ -20,6 +20,15 @@ class TestSkillClass(unittest.TestCase):
         app.dang_ky("L01", "SV02")
         self.assertFalse(app.dang_ky("L01", "SV03"))  # Đủ sĩ số (2)
 
+    def test_xem_lop_chua_co_sv(self):
+        self.assertEqual(app.xem_lop(), 0)
+
+    def test_xem_lop_tinh_tong_hoc_phi(self):
+        app.dang_ky("L01", "SV01")
+        app.dang_ky("L01", "SV02")
+        app.dang_ky("L02", "SV03")
+        self.assertEqual(app.xem_lop(), 270000)
+
 
 if __name__ == "__main__":
     unittest.main()
